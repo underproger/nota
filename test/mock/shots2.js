@@ -1,0 +1,9 @@
+const fs=require('fs'),path=require('path');const OUT=process.env.NOTA_OUT;fs.mkdirSync(OUT,{recursive:true});const wait=ms=>new Promise(r=>setTimeout(r,ms));
+module.exports=async n=>{try{const{nativeTheme}=require('electron');const shot=async(w,f)=>{await wait(800);fs.writeFileSync(path.join(OUT,f+'.png'),(await w.webContents.capturePage()).toPNG())};const js=(c,w=n.main)=>w.webContents.executeJavaScript(c,true);
+await wait(2500);nativeTheme.themeSource='light';n.main.setSize(880,600);await wait(300);
+await js(`document.querySelector('.tile:nth-child(3)').click()`);await wait(700);await js(`[...document.querySelectorAll('.track')].find(t=>t.textContent.includes('Пять минут')).click()`);await wait(1500);await n.act('seek',95);await n.act('shuffle');await n.act('repeat');await shot(n.main,'a-small');
+n.main.setSize(1400,900);await js(`document.querySelector('#artist button').click()`);await wait(900);await shot(n.main,'b-artist-large');
+nativeTheme.themeSource='dark';n.main.setSize(1180,760);await js(`document.querySelector('#search').value='апт';document.querySelector('#search').dispatchEvent(new Event('input'))`);await wait(900);await js(`document.querySelector('[data-tab=home]').click()`);await wait(500);await js(`[...document.querySelectorAll('.track')].find(t=>t.textContent.includes('Без рецепта')).click()`);await wait(1500);await js(`document.querySelector('#gear').click()`);await shot(n.main,'c-dark-settings');await js(`document.querySelector('#gear').click()`);
+await n.engine.webContents.executeJavaScript('__S.player.adPlaying=true');await wait(600);await shot(n.main,'d-ad');await n.engine.webContents.executeJavaScript('__S.player.adPlaying=false');
+await js(`[...document.querySelectorAll('.track')].find(t=>t.textContent.includes('Июльский поезд')).click()`);await wait(1600);await n.act('mini');await wait(1200);await shot(n.mini,'e-mini');
+}catch(e){console.log('ERR',e)}finally{n.app.exit(0)}};

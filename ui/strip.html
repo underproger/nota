@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.googleusercontent.com https://*.ggpht.com https://*.ytimg.com https://*.gstatic.com">
+<title>Nota</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="strip.css">
+</head>
+<body>
+<div class="strip" id="strip">
+  <div class="open" id="open" title="Открыть Nota. Можно сдвинуть мышью">
+    <div class="cover" id="cover"></div>
+    <div class="txt"><b id="title">Nota</b><span id="artist">Ничего не играет</span></div>
+  </div>
+  <canvas id="bars" aria-hidden="true"></canvas>
+  <button id="prev" aria-label="Предыдущий трек"></button>
+  <button id="play" class="play" aria-label="Слушать"></button>
+  <button id="next" aria-label="Следующий трек"></button>
+  <i class="done" id="done"></i>
+</div>
+<script src="lib.js"></script>
+<script src="strip.js"></script>
+</body>
+</html>

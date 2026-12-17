@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.googleusercontent.com https://*.ggpht.com https://*.ytimg.com https://*.gstatic.com">
+<title>Nota</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="idle">
+<div class="sky on" aria-hidden="true"></div><div class="sky" aria-hidden="true"></div><div class="dim" aria-hidden="true"></div>
+<div class="drag"></div>
+
+<nav class="rail glass" aria-label="Разделы">
+  <p class="logo"><img src="../assets/icon-small.svg" alt="">Nota</p>
+  <span class="pill" id="pill" aria-hidden="true"></span>
+  <button class="nav" data-tab="home"><i data-ic="home"></i>Главная</button>
+  <label class="nav find"><i data-ic="search"></i><input id="search" type="search" placeholder="Поиск" autocomplete="off" spellcheck="false" aria-label="Песня, артист или альбом"></label>
+  <button class="nav" data-tab="explore"><i data-ic="explore"></i>Обзор</button>
+  <button class="nav" data-tab="library"><i data-ic="lib"></i>Медиатека</button>
+  <button class="nav" data-tab="history"><i data-ic="history"></i>История</button>
+  <button class="nav" data-tab="queue"><i data-ic="queue"></i>Очередь</button>
+  <div class="mine" id="mine" hidden><div class="mine-head"><h2>Мои плейлисты</h2><button class="ic" id="new-list" aria-label="Новый плейлист" title="Новый плейлист"></button></div><div class="mine-list" id="mine-list"></div></div>
+  <button class="update" id="update" hidden><i data-ic="update"></i><span><b id="update-text">Обновить</b><small id="update-note"></small></span></button>
+  <button class="nav gear" id="gear" aria-haspopup="true" aria-expanded="false"><i data-ic="gear"></i>Настройки</button>
+</nav>
+<div class="panel" id="panel" hidden></div>
+
+<main class="stage" id="view" tabindex="-1">
+  <section class="hero" id="hero" aria-label="Сейчас играет">
+    <div class="cover" id="cover"></div>
+    <div class="hero-text">
+      <h1 id="title">Выберите, что послушать</h1>
+      <p id="artist"></p>
+      <canvas id="bars" aria-hidden="true"></canvas>
+    </div>
+  </section>
+  <section class="bar glass" id="bar" aria-label="Управление">
+    <div class="line"><span id="t-now"></span><div class="seam" id="seam" role="slider" tabindex="0" aria-label="Перемотка" aria-valuemin="0"><i></i><b></b></div><span id="t-all"></span></div>
+    <div class="keys">
+      <div class="left">
+        <button class="mini" id="mini-now" aria-label="Показать, что играет"><span class="cover" id="cover2"></span><span class="mini-text"><b id="title2"></b><span id="artist2"></span></span></button>
+        <button class="ic" id="like" aria-label="Нравится" aria-pressed="false"></button>
+        <button class="ic" id="now-more" aria-label="Действия с треком" aria-haspopup="menu"></button>
+      </div>
+      <div class="transport" id="transport">
+        <button class="ic" id="shuffle" aria-label="Перемешать"></button>
+        <button class="ic big" id="prev" aria-label="Предыдущий трек"></button>
+        <button class="play" id="play" aria-label="Слушать"></button>
+        <button class="ic big" id="next" aria-label="Следующий трек"></button>
+        <button class="ic" id="repeat" aria-label="Повтор"></button>
+      </div>
+      <button class="skip" id="skip" hidden>Пропустить рекламу</button>
+      <div class="right">
+        <button class="ic" id="mute" aria-label="Выключить звук"></button>
+        <input type="range" id="volume" min="0" max="100" value="100" aria-label="Громкость">
+      </div>
+    </div>
+  </section>
+  <div class="page" id="page"></div>
+</main>
+
+<aside class="side" id="side" aria-labelledby="side-title">
+  <div class="side-head"><h2 id="side-title">Дальше</h2><button class="ic" id="words-on" aria-pressed="false" aria-label="Текст песни" title="Текст песни"><i data-ic="mic"></i></button></div>
+  <div class="side-body" id="upnext"></div>
+  <div class="side-body verses" id="verses" hidden></div>
+</aside>
+<p class="toast" id="toast" role="status"></p>
+<script src="lib.js"></script>
+<script src="menu.js"></script>
+<script src="drag.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

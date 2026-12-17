@@ -1,0 +1,17 @@
+:root{transition:--sky1 .8s ease,--sky2 .8s ease,--accent .5s ease,--accent-ink .5s ease}
+body{background:transparent;padding:0}
+.strip{position:relative;display:flex;align-items:center;gap:8px;height:100vh;padding:0 7px 0 5px;border-radius:10px;overflow:hidden;background:linear-gradient(100deg,var(--sky1),color-mix(in srgb,var(--sky1) 45%,var(--sky2)));box-shadow:inset 0 0 0 1px rgb(255 255 255/.14)}
+.open{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:10px;cursor:pointer;touch-action:none}
+.cover{width:calc(100vh - 10px);height:calc(100vh - 10px);border-radius:7px;flex:none}
+.txt{min-width:0;display:flex;flex-direction:column;line-height:15px;font-size:12px}
+.txt *{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txt b{font-weight:700}
+#bars{width:34px;height:20px;flex:none}
+button{transition:background-color .15s,transform .15s var(--soft);width:28px;height:32px;padding:8px 6px;border-radius:8px;flex:none}
+button:active{transform:scale(.88)}
+button:hover{background:rgb(255 255 255/.16)}
+button.play{width:30px;height:30px;padding:8.5px;border-radius:50%;background:var(--accent);color:var(--accent-ink);margin:0 1px}
+.done{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:translateX(calc(var(--p,0)*100% - 100%))}
+.txt.say{animation:rise .3s var(--soft)}
+@keyframes rise{from{opacity:0;transform:translateY(7px)}}
+.quiet #bars,.quiet .done{visibility:hidden}

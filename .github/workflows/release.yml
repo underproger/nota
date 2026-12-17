@@ -1,0 +1,26 @@
+# Новая версия: поменять номер в package.json, описать изменения в CHANGELOG.md и отправить метку v0.4.0.
+# Сборка идёт на Windows, готовый установщик появляется в «Releases», и Nota у всех показывает кнопку «Обновить».
+name: Новая версия
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - name: Выложить
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=$(node -p "require('./package.json').version")
+          [ "v$V" = "$GITHUB_REF_NAME" ] || { echo "Метка $GITHUB_REF_NAME не совпадает с версией $V"; exit 1; }
+          node -e "const t=require('fs').readFileSync('CHANGELOG.md','utf8').split(/^## /m).find(x=>x.startsWith('$V'));require('fs').writeFileSync('notes.md',(t||'').split('\n').slice(1).join('\n').trim())"
+          gh release create "v$V" dist/release/Nota-Setup-$V.exe dist/release/Nota-Setup-$V.exe.blockmap dist/release/latest.yml --title "Nota $V" --notes-file notes.md

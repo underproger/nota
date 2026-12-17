@@ -1,0 +1,52 @@
+# Проверка на настоящей Windows. Запускается вручную или при отправке в ветку check/…
+name: Проверка на Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: ['check/**']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm ci --ignore-scripts
+      - name: Старая версия, с которой будем обновляться
+        shell: bash
+        run: |
+          NOTA_VERSION=0.3.9 NOTA_FEED=http://127.0.0.1:8099 npm run build
+          mkdir -p out/old && mv dist/release/Nota-Setup-* out/old/
+      - name: Новая версия
+        shell: bash
+        run: |
+          npm run build
+          mkdir -p out/new && mv dist/release/Nota-Setup-* dist/release/latest.yml out/new/ && ls -la out/new
+      - uses: actions/upload-artifact@v4
+        with: { name: nota, path: out, retention-days: 1 }
+  check:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix: { os: [windows-11-arm, windows-latest] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with: { name: nota, path: out }
+      - run: node test/win/check.js out/old out/new report
+        timeout-minutes: 18
+      - name: Сохранить отчёт
+        if: always()
+        shell: bash
+        run: |
+          cd report && git init -q -b report/${{ matrix.os }} && git add -A
+          git -c user.name=nota -c user.email=actions@github.com commit -qm "Отчёт ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD

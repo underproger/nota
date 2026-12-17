@@ -1,0 +1,25 @@
+{
+  "name": "nota",
+  "version": "0.4.0",
+  "description": "Простой и красивый плеер для YouTube Music",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "node tools/build.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "productName": "Nota",
+  "private": true,
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "koffi": "^3.5.0"
+  },
+  "overrides": {
+    "semver": "^7.8.6"
+  }
+}
