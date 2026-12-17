@@ -1,0 +1,14 @@
+2026-12-17T10:12:51.143Z update: Cannot download differentially, fallback to full download: Error: Cannot download "http://127.0.0.1/Nota-Setup-0.3.9.exe.blockmap", status 404: Not Found
+    at ClientRequest.<anonymous> (C:\Users\runneradmin\AppData\Local\Programs\nota\resources\app.asar\node_modules\builder-util-runtime\out\httpExecutor.js:245:34)
+    at ClientRequest.emit (node:events:514:28)
+    at SimpleURLLoaderWrapper.<anonymous> (node:internal/electron/js2c/browser_init:4:32354)
+    at SimpleURLLoaderWrapper.emit (node:events:514:28)
+2026-12-17T10:13:20.337Z update: Error: Error: No published versions on GitHub
+    at newError (C:\Users\runneradmin\AppData\Local\Programs\nota\resources\app.asar\node_modules\builder-util-runtime\out\error.js:5:19)
+    at XElement.element (C:\Users\runneradmin\AppData\Local\Programs\nota\resources\app.asar\node_modules\builder-util-runtime\out\xml.js:36:40)
+    at GitHubProvider.getLatestVersion (C:\Users\runneradmin\AppData\Local\Programs\nota\resources\app.asar\node_modules\electron-updater\out\providers\GitHubProvider.js:48:34)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async NsisUpdater.getUpdateInfoAndProvider (C:\Users\runneradmin\AppData\Local\Programs\nota\resources\app.asar\node_modules\electron-updater\out\AppUpdater.js:389:19)
+    at async NsisUpdater.doCheckForUpdates (C:\Users\runneradmin\AppData\Local\Programs\nota\resources\app.asar\node_modules\electron-updater\out\AppUpdater.js:402:24)
+    at async Timeout.check [as _onTimeout] (C:\Users\runneradmin\AppData\Local\Programs\nota\resources\app.asar\src\update.js:33:17)
+2026-12-17T10:13:20.339Z update: No published versions on GitHub

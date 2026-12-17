@@ -1,0 +1,91 @@
+   9  Microsoft Windows Server 2025 Datacenter 10.0.26100 64-bit, AMD EPYC 9V74 80-Core Processor
+  14  поверх стола: CASCADIA_HOSTING_WINDOW_CLASS
+  21  ok   музыка играет
+  22  ok   песня перетащена в плейлист | {"playlistId":"PL2","actions":[{"action":"ACTION_ADD_VIDEO","addedVideoId":"vid00000001","dedupeOption":"DEDUPE_OPTION_SKIP"}]}
+  22  ok   End занят за Nota
+  23  ok   открыт Блокнот
+  25  впереди: "Notepad"
+  25  ok   End: пауза, когда впереди другая программа
+  26  ok   и обратно
+  29  ok   Shift+End в обычных программах не тронут
+  34  ok   игра на весь экран распознана | {"hwnd":458862,"cls":"WindowsForms10.Window.8.app.0.34af69b_r13_ad1","rect":{"x":0,"y":0,"width":1024,"height":768},"screen":{"x":0,"y":0,"width":1024,"height":768}}
+  34  ok   End работает поверх игры
+  35  ok   и с зажатым Shift тоже
+  36  ok   и с зажатым Ctrl
+  38  слева на панели задач во время игры: "WindowsForms10.Window.8.app.0.34af69b_r13_ad1"
+  40  ok   плеер на панели задач запущен
+  40  панель задач: {"x":0,"y":720,"width":1024,"height":48} {"align":-1,"widgets":-1}
+  41  окна: [{"hwnd":66066,"shown":true,"x":176,"y":724,"w":348,"h":40,"owner":196802,"ex":"8200008"},{"hwnd":131596,"shown":true,"x":-8,"y":0,"w":1040,"h":728,"owner":0,"ex":"200100"}]
+  41  под точками панели: 20:Shell_TrayWnd:196802 80:Shell_TrayWnd:196802 140:Shell_TrayWnd:196802 200:Chrome_WidgetWin_1:66066 260:Chrome_WidgetWin_1:66066 320:Chrome_WidgetWin_1:66066 380:Chrome_WidgetWin_1:66066 440:Chrome_WidgetWin_1:66066 500:Chrome_WidgetWin_1:66066 560:Shell_TrayWnd:196802 620:Shell_TrayWnd:196802 680:Shell_TrayWnd:196802 740:Shell_TrayWnd:196802 800:Shell_TrayWnd:196802 860:Shell_TrayWnd:196802 920:Shell_TrayWnd:196802 980:Shell_TrayWnd:196802
+  41  ok   он на экране | {"hwnd":66066,"shown":true,"x":176,"y":724,"w":348,"h":40,"owner":196802,"ex":"8200008","rect":{"x":176,"y":724,"width":348,"height":40}}
+  41  ok   панель задач стала хозяйкой окна
+  43  ok   щелчок по кнопке плеера работает | {"was":true,"seq":"10000000000000000000","got":"click:play@0,pointerup:svg@289","под":"Chrome_WidgetWin_1"}
+  45  ok   и второй щелчок тоже
+  46  ok   колесо над плеером меняет громкость | [70,74]
+  47  ok   и обратно
+  48  ok   плеер сдвигается мышью | [176,266]
+  51  ok   выключить и включить: снова на своём месте | 176
+  53  меню «Пуск» открыто, на месте плеера: Chrome_WidgetWin_1, впереди: Windows.UI.Core.CoreWindow
+  54  ok   после меню «Пуск» плеер на месте | Chrome_WidgetWin_1
+  68  ok   не мигает: 20 разворачиваний чужого окна подряд | {"замеров":220000,"закрыт":0,"чем":{}}
+  71  ok   щелчок по пустому месту панели его не закрывает | Chrome_WidgetWin_1
+  72  ok   «показать рабочий стол» тоже | Chrome_WidgetWin_1
+  91  нагрузка, музыка играет, оба окна открыты: 0.9% компьютера (4 яд., без видеокарты), память 221 МБ
+  93  === установленная программа и настоящий YouTube Music
+ 112  ok   установщик отработал | 18 с, 0.3.9
+ 112  ok   ярлык в меню «Пуск»
+ 112  ok   ярлык на рабочем столе
+ 115  ok   окно открылось | 0.3.9
+ 125  ok   настоящий YouTube Music отвечает | ready
+ 125  окна: ["file:///C:/Users/runneradmin/AppData/Local/Programs/nota/resources/app.asar/ui/index.html","file:///C:/Users/runneradmin/AppData/Local/Programs/nota/resources/app.asar/ui/strip.html","https://music.youtube.com/","https://music.youtube.com/sw.js"]
+ 125  ok   главная заполнена | ["The holiday season","Throwbacks","Low key vibes","Irresistible sing-alongs","Pump it up"]
+ 125  ok   End из прежних настроек теперь работает везде | End []
+ 125  ok   поиск на настоящем сервисе | Feeling Good; I Want a Little Sugar In My Bowl; Stars (Live at Montreux); Stars (Live – Montreux Jazz Festival 1976)
+ 126  ok   песня играет или отказ объяснён | {"signin":true,"text":"Sign in to confirm you’re not a bot"} | на экране: Nina Simone
+ 126  плеер: {"muted":false,"volume":0.35,"pm":false,"pv":35,"state":-1,"err":"Sign in to confirm you’re not a bot"}
+ 126  ok   звук включён на сохранённой громкости
+ 126  витрина: /latest.yml
+ 126  ok   очередь пришла | 1 и похожих 0
+ 135  ok   порядок меняется мышью, и настоящий YouTube Music его принял | {"before":["BNMKGYiJpvg","GGvuCCuawbk","bEhrdU3euM8","7P3krxHylJg","0Q_p19jJh88","p2LJ8xhLsA8"],"after":["BNMKGYiJpvg","bEhrdU3euM8","7P3krxHylJg","GGvuCCuawbk","0Q_p19jJh88","p2LJ8xhLsA8"],"truth":["BNMKGYiJpvg","bEhrdU3euM8","7P3krxHylJg","GGvuCCuawbk","0Q_p19jJh88","p2LJ8xhLsA8"]}
+ 138  ok   песня вставляется на выбранное место очереди | {"id":"9rD3zdscDRQ","q":["BNMKGYiJpvg","bEhrdU3euM8","9rD3zdscDRQ","7P3krxHylJg","GGvuCCuawbk"],"n0":6,"n":7}
+ 138  ok   открыт Блокнот
+ 140  впереди: "Notepad"
+ 140  ok   End: звук, когда впереди другая программа
+ 141  ok   и обратно
+ 144  ok   Shift+End в обычных программах не тронут
+ 148  ok   игра на весь экран распознана | {"hwnd":197130,"cls":"WindowsForms10.Window.8.app.0.34af69b_r13_ad1","rect":{"x":0,"y":0,"width":1024,"height":768},"screen":{"x":0,"y":0,"width":1024,"height":768}}
+ 149  ok   End работает поверх игры
+ 149  ok   и с зажатым Shift тоже
+ 150  ok   и с зажатым Ctrl
+ 152  слева на панели задач во время игры: "WindowsForms10.Window.8.app.0.34af69b_r13_ad1"
+ 155  ok   плеер на панели задач запущен
+ 155  панель задач: {"x":0,"y":720,"width":1024,"height":48} {"align":-1,"widgets":-1}
+ 155  окна: [{"hwnd":131666,"shown":true,"x":176,"y":724,"w":348,"h":40,"owner":196802,"ex":"8200008"},{"hwnd":131650,"shown":true,"x":-8,"y":0,"w":1040,"h":728,"owner":0,"ex":"200100"}]
+ 155  под точками панели: 20:Shell_TrayWnd:196802 80:Shell_TrayWnd:196802 140:Shell_TrayWnd:196802 200:Chrome_WidgetWin_1:131666 260:Chrome_WidgetWin_1:131666 320:Chrome_WidgetWin_1:131666 380:Chrome_WidgetWin_1:131666 440:Chrome_WidgetWin_1:131666 500:Chrome_WidgetWin_1:131666 560:Shell_TrayWnd:196802 620:Shell_TrayWnd:196802 680:Shell_TrayWnd:196802 740:Shell_TrayWnd:196802 800:Shell_TrayWnd:196802 860:Shell_TrayWnd:196802 920:Shell_TrayWnd:196802 980:Shell_TrayWnd:196802
+ 155  ok   он на экране | {"hwnd":131666,"shown":true,"x":176,"y":724,"w":348,"h":40,"owner":196802,"ex":"8200008","rect":{"x":176,"y":724,"width":348,"height":40}}
+ 155  ok   панель задач стала хозяйкой окна
+ 157  ok   щелчок по кнопке плеера работает | {"was":false,"seq":"00000000000000000000","got":"click:play@0,pointerup:play@289","под":"Chrome_WidgetWin_1"}
+ 158  ok   колесо над плеером меняет громкость | [35,39]
+ 159  ok   и обратно
+ 160  FAIL плеер сдвигается мышью | [176,261]
+ 163  ok   выключить и включить: снова на своём месте | 176
+ 165  меню «Пуск» открыто, на месте плеера: Chrome_WidgetWin_1, впереди: Windows.UI.Core.CoreWindow
+ 166  ok   после меню «Пуск» плеер на месте | Chrome_WidgetWin_1
+ 181  ok   не мигает: 20 разворачиваний чужого окна подряд | {"замеров":225050,"закрыт":0,"чем":{}}
+ 183  ok   щелчок по пустому месту панели его не закрывает | Chrome_WidgetWin_1
+ 184  ok   «показать рабочий стол» тоже | Chrome_WidgetWin_1
+ 202  нагрузка, музыка не играет: 0.6% компьютера (4 яд., без видеокарты), память 335 МБ
+ 202  перед обновлением: {"time":0,"playing":false}
+ 202  витрина: /latest.yml
+ 202  ok   новая версия найдена | 0.4.0
+ 202  ok   кнопка «Обновить» видна
+ 203  витрина: /Nota-Setup-0.4.0.exe.blockmap
+ 203  витрина: /Nota-Setup-0.3.9.exe.blockmap
+ 203  витрина: /Nota-Setup-0.4.0.exe
+ 238  на кнопке: Скачиваю, 0%, Скачиваю, 31%, Скачиваю, 66%, Скачиваю, 100%
+ 239  ok   обновилась и сама открылась снова | 0.4.0, 37 с, процессов 7
+ 252  ok   настройки сохранились | {"version":"0.4.0","volume":35,"end":"End","resume":false}
+ 254  ok   новая версия работает и умеет обновляться дальше | 0.4.0
+ 264  ok   удаляется
+ 264  ok   вход и настройки при удалении остаются
+ 264  ПРОВАЛОВ: 1
