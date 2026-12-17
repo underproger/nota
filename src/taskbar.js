@@ -41,9 +41,11 @@ function makeApi() {
       if (GetWindow(hwnd, 4) === tray) return true;
       SetOwner(hwnd, -8, tray);
       if (GetWindow(hwnd, 4) !== tray) return false;
-      SetWindowPos(hwnd, -1, 0, 0, 0, 0, 0x213); // наверх, не трогая фокус, размер и саму панель
+      this.lift(hwnd);
       return true;
     },
+    // Наверх, не трогая фокус, размер и саму панель
+    lift(hwnd) { SetWindowPos(hwnd, -1, 0, 0, 0, 0, 0x213); },
     at(p) {
       const hwnd = GetAncestor(WindowFromPoint({ x: Math.round(p.x), y: Math.round(p.y) }), 2);
       if (!hwnd) return null;
@@ -162,7 +164,9 @@ class TaskbarPlayer {
       const key = [spot.x, spot.y, spot.width, spot.height].join();
       if (key !== this.last) { this.last = key; win.setBounds(spot); }
       if (this.api?.attach) this.owned = this.api.attach(this.hwnd());
-      if (!win.isVisible()) { win.showInactive(); if (!this.owned) win.setAlwaysOnTop(true, 'screen-saver'); } else if (raise && !this.owned) win.moveTop();
+      const up = () => (this.api?.lift ? this.api.lift(this.hwnd()) : win.moveTop());
+      // После игры панель задач возвращается поверх нас, хоть она и хозяйка, поэтому показ всегда заканчиваем подъёмом
+      if (!win.isVisible()) { win.showInactive(); if (!this.owned) win.setAlwaysOnTop(true, 'screen-saver'); up(); } else if (raise) up();
     } catch (e) {
       this.log('taskbar', e);
       this.api = null; // дальше работаем без подсказок системы

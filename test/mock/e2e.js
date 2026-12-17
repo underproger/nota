@@ -89,7 +89,7 @@ module.exports = async (n) => {
       seen = { cls: 'GameWindow', rect: { x: 0, y: 0, width: 1400, height: 900 } }; await wait(1100); ok(!strip.win.isVisible(), 'прячется в полноэкранном режиме');
       seen = at; await wait(400); seen = { cls: 'XamlExplorerHostIslandWindow', rect: { x: 0, y: 0, width: 1400, height: 900 } }; await wait(1100); ok(strip.win.isVisible(), 'не мигает от служебных окон Windows');
       seen = { cls: 'GameWindow', rect: { x: 0, y: 0, width: 1400, height: 900 } }; await wait(300); ok(strip.win.isVisible(), 'не мигает, если окно накрыло экран на миг');
-      let raised = 0; const top = strip.win.moveTop; strip.win.moveTop = () => { raised++; }; strip.api.attach = () => true; seen = at; await wait(700); ok(strip.owned && !raised, 'держится над панелью без борьбы'); strip.api.attach = undefined; strip.win.moveTop = top;
+      let raised = 0; strip.api.lift = () => { raised++; }; strip.api.attach = () => true; seen = { ...at, cls: 'Chrome_WidgetWin_1' }; await wait(700); ok(strip.owned && !raised, 'держится над панелью без борьбы'); seen = at; await wait(400); ok(raised > 0, 'если панель всё же выше, поднимается'); strip.api.attach = undefined; strip.api.lift = undefined;
       seen = { cls: 'Notepad', rect: { x: 0, y: 0, width: 1400, height: 852 } }; await wait(400); ok(strip.win.isVisible(), 'возвращается после него');
       bar = { ...bar, y: 898 }; await wait(400); ok(!strip.win.isVisible(), 'прячется вместе с панелью'); bar = { ...bar, y: 852 }; await wait(400); seen = at;
       widgets = 1; strip.checked = 0; await wait(400); ok(b().x === 176, 'уступает место кнопке виджетов', b().x);
