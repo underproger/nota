@@ -175,6 +175,11 @@ module.exports = async (n) => {
       await js(`document.querySelector('#gear').click()`); await wait(200); await js(`[...document.querySelectorAll('#panel .opt')].find(x=>x.textContent==='Горячие клавиши').click()`); await wait(300);
       await js(`document.querySelector('.sheet').close()`); await wait(400);
       await js(`document.querySelector('.sheet')?.close()`); await wait(300);
+      // YouTube отказался включать песню: говорим об этом, а не молчим
+      await js(`document.querySelector('[data-tab=home]').click()`); await wait(600); await js(`document.querySelector('#view').scrollTop=0`);
+      await eng(`{const p=${P};p.__s=p.getPlayerState;p.__r=p.getPlayerResponse;p.getPlayerState=()=>-1;p.getPlayerResponse=()=>({playabilityStatus:{status:'ERROR',reason:'This song is not available in your country'}});0}`);
+      ok(await until(() => js(`document.querySelector('#artist').textContent.includes('YouTube не включает эту песню: This song is not available')`)), 'отказ YouTube объяснён', await js(`document.querySelector('#artist').textContent`));
+      await eng(`{const p=${P};p.getPlayerState=p.__s;p.getPlayerResponse=p.__r;0}`); ok(await until(() => js(`!document.querySelector('#artist').classList.contains('refusal')`)), 'и пропадает, когда всё снова играет');
       // обновления: поддельная витрина с версией 9.9.9
       ok(await js(`document.querySelector('#update').hidden`), 'пока новой версии нет, кнопки нет');
       ok((await n.act('checkUpdate')).value === '9.9.9', 'новая версия найдена'); await wait(300); ok(await js(`!document.querySelector('#update').hidden && document.querySelector('#update').textContent.includes('9.9.9')`), 'появилась кнопка «Обновить»'); if (process.env.NOTA_OUT) require('fs').writeFileSync(process.env.NOTA_OUT + '-update.png', (await n.main.webContents.capturePage()).toPNG());

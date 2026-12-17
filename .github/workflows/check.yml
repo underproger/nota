@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 24 }
-      - run: npm ci --ignore-scripts
+      - run: npm ci --ignore-scripts && node node_modules/electron/install.js
       - uses: actions/download-artifact@v4
         with: { name: nota, path: out }
       - run: node test/win/check.js out/old out/new report

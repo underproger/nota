@@ -26,6 +26,7 @@ async function run(name, ...args) {
 
 function showState(v) {
   const was = S; S = v;
+  if (v.refusal && pending && Date.now() - pending.since > 1500 && v.track?.id === pending.item.id) pending = null;
   if (pending && (Date.now() - pending.since > 9000 || (v.track && !v.track.resume && v.track.id !== pending.before) || v.track?.id === pending.item.id)) pending = null;
   const t = pending ? { ...pending.item, like: false, artists: pending.item.artists?.length ? pending.item.artists : [{ name: pending.item.subtitle }] } : v.track;
   body.classList.toggle('idle', !t);
@@ -36,11 +37,14 @@ function showState(v) {
     $('#title').textContent = name; $('#title').classList.toggle('long', name.length > 34); $('#title').title = name; $('#title2').textContent = name;
     if (was) { const rise = [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }]; anim($('#title'), rise, { duration: 420 }); anim($('#artist'), rise, { duration: 420, delay: 70, fill: 'backwards' }); anim($('.mini-text'), rise, { duration: 320 }); }
   }
-  const a = $('#artist'), key = ad ? 'ad' : JSON.stringify([t?.artists, t?.album]);
+  const no = !ad && !pending && v.refusal;
+  const a = $('#artist'), key = ad ? 'ad' : JSON.stringify([t?.artists, t?.album, no]);
   if (a.dataset.key !== key) {
     a.dataset.key = key;
     $('#artist2').textContent = ad ? '' : (t?.artists || []).map((x) => x.name).join(', ');
+    a.classList.toggle('refusal', !!no);
     if (ad) a.textContent = 'Музыка продолжится после неё';
+    else if (no) { a.replaceChildren(`YouTube не включает эту песню${no.text ? `: ${no.text}` : ''}`, no.signin && !v.loggedIn ? btn('Войти', () => run('login'), true) : ''); if (!was?.refusal || was.track?.id !== v.track?.id) toast(no.signin && !v.loggedIn ? 'YouTube просит войти в аккаунт' : 'YouTube не включает эту песню'); }
     else a.replaceChildren(...(t?.artists || []).flatMap((x, i) => [i ? ', ' : '', x.id ? h('button', { onclick: () => go({ type: 'page', id: x.id, kind: 'artist', title: x.name }) }, x.name) : x.name]));
   }
   body.classList.toggle('ad', !!ad);
@@ -226,7 +230,7 @@ for (const id of ['#cover', '#mini-now']) $(id).grab = () => { const it = nowIte
 
 /* ---------- Элементы полки ---------- */
 function playItem(it) {
-  if (it.kind === 'song' && it.id) { pending = { item: it, since: Date.now(), before: S?.track?.resume ? null : S?.track?.id }; if (S) showState(S); }
+  if (it.kind === 'song' && it.id) { pending = { item: it, since: Date.now(), before: S?.track?.resume ? null : S?.track?.id }; if (S) showState(S); setTimeout(() => S && showState(S), 9200); }
   run('play', it.play);
 }
 function activate(it, from) {

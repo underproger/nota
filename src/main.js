@@ -210,7 +210,7 @@ function view() {
   const s = state || {};
   const v = {
     phase, refused, loggedIn: !!s.loggedIn, playing: !!s.playing, buffering: !!s.buffering, time: s.time || 0, duration: s.duration || 0,
-    volume: settings.volume ?? s.volume ?? 100, muted: settings.muted, repeat: s.repeat || 'NONE', shuffle: !!s.shuffle, ad: s.ad || null, track: null, at: Date.now(),
+    volume: settings.volume ?? s.volume ?? 100, muted: settings.muted, repeat: s.repeat || 'NONE', shuffle: !!s.shuffle, ad: s.ad || null, refusal: s.refusal || '', track: null, at: Date.now(),
   };
   if (s.id && s.meta?.title) {
     const q = queueNow.items.find((i) => i.selected && i.id === s.id);
@@ -497,9 +497,11 @@ function applyKeys() {
   for (const [id, combo, a] of list) if (keys.isSolo(combo)) for (const m of ['Shift+', 'Control+', 'Control+Shift+']) if (!globalShortcut.isRegistered(m + a)) add(m + a, id);
 }
 let inGame = false;
+let blind = false; // не смогли спросить Windows, больше не пробуем
 function watchGame() {
-  if (!Object.values(settings.keys.far).some(keys.isSolo)) return;
-  const now = fullscreen();
+  if (blind || !Object.values(settings.keys.far).some(keys.isSolo)) return;
+  let now = false;
+  try { now = fullscreen(); } catch (e) { blind = true; log('keys', e); }
   if (now !== inGame) { inGame = now; applyKeys(); }
 }
 

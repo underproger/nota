@@ -57,6 +57,7 @@ body{background:var(--sky2);transition:background-color .9s ease}
 .hero h1.long{font-size:clamp(26px,2.7vw,40px);line-height:1.08}
 .hero p{font-size:18px;font-weight:500;color:var(--accent-text);margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero p button:hover{text-decoration:underline;text-underline-offset:4px}
+.hero p.refusal{white-space:normal;font-size:16px;line-height:1.4}.refusal .btn{margin:0 0 0 12px;font-size:14px;padding:8px 16px}
 #bars{display:block;width:100%;height:58px;margin-top:18px}
 .idle .hero .cover,.idle #bars{display:none}
 .away .hero{display:none}

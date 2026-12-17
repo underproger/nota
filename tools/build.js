@@ -1,6 +1,6 @@
 // Собирает установщик Nota-Setup-X.Y.Z.exe: npm run build
 // В dist появляются установщик, карта блоков (чтобы обновления качались частями) и latest.yml с номером версии.
-const fs = require('fs'), path = require('path'), { execSync } = require('child_process');
+const fs = require('fs'), path = require('path'), { execSync, execFileSync } = require('child_process');
 const root = path.join(__dirname, '..'), stage = path.join(root, 'dist', 'stage'), out = path.join(root, 'dist', 'release');
 (async () => {
   for (const d of [stage, out]) fs.rmSync(d, { recursive: true, force: true });
@@ -16,7 +16,7 @@ const root = path.join(__dirname, '..'), stage = path.join(root, 'dist', 'stage'
     config: {
       appId: 'app.nota.player', productName: pkg.productName, electronVersion: electron, npmRebuild: false, nodeGypRebuild: false,
       directories: { output: out, buildResources: path.join(root, 'assets') },
-      files: ['**/*', '!**/node_modules/koffi/{vendor,doc,src}/**', '!**/node_modules/koffi/lib/native/**', '!**/*.{map,md,ts}'],
+      files: ['**/*', '!**/node_modules/koffi/{vendor,doc}/**', '!**/node_modules/koffi/src/koffi/src/**', '!**/node_modules/koffi/lib/native/**', '!**/*.{map,md,ts}'],
       asar: true, asarUnpack: ['**/*.node'], electronLanguages: ['ru', 'uk', 'en-US'],
       win: { icon: path.join(root, 'assets', 'icon.ico') },
       // Ставится только для текущего пользователя, поэтому не спрашивает пароль администратора. Вход и настройки при удалении остаются
@@ -24,6 +24,11 @@ const root = path.join(__dirname, '..'), stage = path.join(root, 'dist', 'stage'
       publish: process.env.NOTA_FEED ? { provider: 'generic', url: process.env.NOTA_FEED } : { provider: 'github', owner: 'underproger', repo: 'nota' },
     },
   });
+  if (process.platform === 'win32') { // готовая программа должна уметь всё, что просит у Windows: без этого не работают плеер на панели и клавиши в игре
+    const app = path.join(out, 'win-unpacked', 'resources', 'app.asar', 'src').replace(/\\/g, '/');
+    const said = execFileSync(path.join(out, 'win-unpacked', 'Nota.exe'), ['-e', `const t=require('${app}/taskbar.js');t.windowsApi();require('${app}/update.js');console.log('part:'+typeof t.fullscreen())`], { env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' }, encoding: 'utf8' });
+    if (!said.includes('part:boolean')) throw new Error('в сборке не хватает частей: ' + said);
+  }
   fs.rmSync(stage, { recursive: true, force: true });
   console.log('Готово:', files.join('\n'));
 })().catch((e) => { console.error(e); process.exit(1); });

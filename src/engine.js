@@ -125,6 +125,9 @@
       const skip = $('.ytp-skip-ad-button, .ytp-ad-skip-button-modern, .ytp-ad-skip-button');
       out.ad = { canSkip: !!(skip && skip.offsetParent !== null) };
     }
+    // Почему песня не включается: «войдите», «недоступно в вашей стране» и так далее, словами самого YouTube
+    const can = code === 1 || code === 2 || code === 3 ? null : tryCall(() => p.getPlayerResponse().playabilityStatus, null);
+    if (can && can.status && can.status !== 'OK') out.refusal = { signin: can.status === 'LOGIN_REQUIRED', text: String(can.reason || can.messages?.[0] || '').slice(0, 200) };
     out.asleep = !!$('ytmusic-you-there-renderer')?.offsetParent;
     const m = navigator.mediaSession?.metadata;
     const art = m?.artwork?.length ? m.artwork[m.artwork.length - 1].src : '';

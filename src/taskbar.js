@@ -7,7 +7,9 @@
 const WIDTH = 348;
 const WIDGETS = 168; // кнопка виджетов с погодой, если она включена
 
-function windowsApi() {
+let made = null;
+const windowsApi = () => (made ||= makeApi());
+function makeApi() {
   const koffi = require('koffi');
   const user = koffi.load('user32.dll'), reg = koffi.load('advapi32.dll');
   koffi.struct('NotaPoint', { x: 'int32', y: 'int32' });
@@ -21,6 +23,11 @@ function windowsApi() {
   const SetOwner = user.func('intptr_t __stdcall SetWindowLongPtrW(intptr_t hwnd, int index, intptr_t value)');
   const GetWindow = user.func('intptr_t __stdcall GetWindow(intptr_t hwnd, uint32 cmd)');
   const SetWindowPos = user.func('int __stdcall SetWindowPos(intptr_t hwnd, intptr_t after, int x, int y, int cx, int cy, uint32 flags)');
+  koffi.struct('NotaMonitor', { size: 'uint32', all: 'NotaRect', work: 'NotaRect', flags: 'uint32' });
+  const GetForegroundWindow = user.func('intptr_t __stdcall GetForegroundWindow()');
+  const MonitorFromWindow = user.func('intptr_t __stdcall MonitorFromWindow(intptr_t hwnd, uint32 flags)');
+  const GetMonitorInfo = user.func('int __stdcall GetMonitorInfoW(intptr_t monitor, _Inout_ NotaMonitor *info)');
+  const classOf = (hwnd) => { const buf = Buffer.alloc(256), n = GetClassName(hwnd, buf, 127); return buf.toString('utf16le', 0, Math.max(0, n) * 2); };
   const rectOf = (hwnd) => {
     const r = {};
     return hwnd && GetWindowRect(hwnd, r) ? { x: r.left, y: r.top, width: r.right - r.left, height: r.bottom - r.top } : null;
@@ -40,8 +47,14 @@ function windowsApi() {
     at(p) {
       const hwnd = GetAncestor(WindowFromPoint({ x: Math.round(p.x), y: Math.round(p.y) }), 2);
       if (!hwnd) return null;
-      const buf = Buffer.alloc(256), n = GetClassName(hwnd, buf, 127);
-      return { hwnd: Number(hwnd), cls: buf.toString('utf16le', 0, Math.max(0, n) * 2), rect: rectOf(hwnd) };
+      return { hwnd: Number(hwnd), cls: classOf(hwnd), rect: rectOf(hwnd) };
+    },
+    // Окно, с которым сейчас работают, и экран, на котором оно стоит
+    front() {
+      const hwnd = GetForegroundWindow(); if (!hwnd) return null;
+      const m = { size: 40, all: {}, work: {}, flags: 0 }; m.all = { left: 0, top: 0, right: 0, bottom: 0 }; m.work = { ...m.all };
+      if (!GetMonitorInfo(MonitorFromWindow(hwnd, 2), m)) return null;
+      return { hwnd: Number(hwnd), cls: classOf(hwnd), rect: rectOf(hwnd), screen: { x: m.all.left, y: m.all.top, width: m.all.right - m.all.left, height: m.all.bottom - m.all.top } };
     },
     setting(name, fallback) {
       const data = [0], size = [4];
@@ -52,15 +65,13 @@ function windowsApi() {
   };
 }
 
-// Открыта ли сейчас игра или фильм на весь экран. Windows сама это знает: тогда она придерживает уведомления
-let quiet;
+// Открыта ли сейчас игра или фильм на весь экран: смотрим на окно, с которым человек работает
+let front;
 function fullscreen() {
   if (process.platform !== 'win32') return !!process.env.NOTA_TEST_GAME;
-  try {
-    quiet ||= require('koffi').load('shell32.dll').func('int32 __stdcall SHQueryUserNotificationState(_Out_ int32 *state)');
-    const s = [0];
-    return quiet(s) === 0 && [2, 3].includes(s[0]); // 2 — окно на весь экран, 3 — игра в полноэкранном режиме
-  } catch { return false; }
+  front ||= windowsApi().front;
+  const f = front();
+  return !!f && covers(f, f.screen);
 }
 
 // Где стоять по умолчанию. align: 0 — кнопки слева, 1 — по центру; widgets: видна ли кнопка виджетов
