@@ -19,6 +19,10 @@ const mouseEvent = user.func('void __stdcall mouse_event(uint32 flags, uint32 x,
 const click = async (x, y) => { SetCursor(Math.round(x), Math.round(y)); await wait(150); mouseEvent(2, 0, 0, 0, 0); await wait(60); mouseEvent(4, 0, 0, 0, 0); };
 const tap = async (vk, mod) => { if (mod) keyEvent(mod, 0, 0, 0); keyEvent(vk, 0, 1, 0); await wait(50); keyEvent(vk, 0, 3, 0); if (mod) keyEvent(mod, 0, 2, 0); };
 
+const NextWindow = user.func('intptr_t __stdcall FindWindowExW(intptr_t parent, intptr_t after, str16 cls, str16 name)'), Shown = user.func('int __stdcall IsWindowVisible(intptr_t h)'), LongOf = user.func('intptr_t __stdcall GetWindowLongPtrW(intptr_t h, int i)');
+const RectOf = user.func('int __stdcall GetWindowRect(intptr_t h, _Out_ NotaRect *r)');
+// Все окна Nota: видны ли, где стоят, кто хозяин
+const chrome = () => { const out = []; for (let h = 0; (h = NextWindow(0, h, 'Chrome_WidgetWin_1', null));) { const r = {}; RectOf(h, r); out.push({ hwnd: h, shown: !!Shown(h), x: r.left, y: r.top, w: r.right - r.left, h: r.bottom - r.top, owner: Owner(h, 4), ex: Number(LongOf(h, -20)).toString(16) }); } return out; };
 // Разговор с окнами Nota через отладочный порт
 const PORT = 9333;
 const targets = async () => (await fetch(`http://127.0.0.1:${PORT}/json`)).json();
@@ -62,10 +66,12 @@ async function keysStep(look, name) {
   await wait(900); await tap(0x23, 0x11); ok(await until(async () => await look() === !g0, 4000), 'и с зажатым Ctrl'); await wait(900); await tap(0x23); await wait(600);
   const r = api.bar(); say('слева на панели задач во время игры: ' + JSON.stringify(api.at({ x: r.x + 60, y: r.y + r.height / 2 })?.cls)); game.kill(); await wait(2500); fs.unlinkSync(f);
 }
+barStep.n = 0;
 async function barStep() {
   const strip = await until(async () => (await targets()).find((x) => /strip\.html/.test(x.url))); ok(strip, 'плеер на панели задач запущен'); const bar = api.bar(); say('панель задач: ' + JSON.stringify(bar) + ' ' + JSON.stringify({ align: api.setting('TaskbarAl', -1), widgets: api.setting('TaskbarDa', -1) }));
-  const look = () => { for (let x = bar.x + 20; x < bar.x + bar.width - 20; x += 20) { const w = api.at({ x, y: bar.y + bar.height / 2 }); if (w && /^Chrome_WidgetWin/.test(w.cls) && w.rect.height < 80) return { ...w, x }; } return null; };
-  const mine = await until(look, 20000); if (!ok(mine, 'его видно над панелью', mine)) return; ok(Owner(mine.hwnd, 4) === FindWindow('Shell_TrayWnd', null), 'панель задач стала хозяйкой окна');
+  shot(`06-after-game-${++barStep.n}`); say('окна: ' + JSON.stringify(chrome().filter((w) => w.shown || w.h < 80))); const under = []; for (let x = bar.x + 20; x < bar.x + bar.width; x += 60) { const w = api.at({ x, y: bar.y + bar.height / 2 }); under.push(`${x}:${w?.cls}:${w?.hwnd}`); } say('под точками панели: ' + under.join(' '));
+  const mine = await until(() => { const w = chrome().find((w) => w.shown && w.h < 80 && w.w > 300); return w && { ...w, rect: { x: w.x, y: w.y, width: w.w, height: w.h } }; }, 20000); if (!ok(mine, 'он на экране', mine)) return; ok(Owner(mine.hwnd, 4) === FindWindow('Shell_TrayWnd', null), 'панель задач стала хозяйкой окна');
+  { const was = await ui.js('S.playing'), m = await ui.js('S.muted'); await click(mine.x + mine.w * 0.83, mine.y + mine.h / 2); await wait(1500); say('щелчок по кнопке плеера: ' + JSON.stringify({ was, now: await ui.js('S.playing'), m, под: api.at({ x: mine.x + mine.w * 0.83, y: mine.y + mine.h / 2 }) })); }
   const pad = FindWindow('Notepad', null), p = { x: mine.rect.x + mine.rect.width / 2, y: bar.y + bar.height / 2 }; let lost = 0, seen = 0; const others = {};
   for (let i = 0; i < 20; i++) { ShowWindow(pad, i % 2 ? 9 : 3); if (i % 4 === 0) SetForeground(pad); const t = Date.now(); while (Date.now() - t < 700) { const w = api.at(p); seen++; if (w?.hwnd !== mine.hwnd) { lost++; others[w?.cls] = (others[w?.cls] || 0) + 1; } if (seen % 25 === 0) await wait(1); } }
   ok(!lost, 'не мигает: 20 разворачиваний чужого окна подряд', { замеров: seen, закрыт: lost, чем: others }); ShowWindow(pad, 3); await steal(pad); await wait(1200); shot('06-taskbar');
