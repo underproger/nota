@@ -20,7 +20,7 @@ addEventListener('pointerdown', (e) => {
     load.x = m.clientX; load.y = m.clientY; carry();
   }, o);
   addEventListener('pointerup', () => { end(); if (load) release(); }, o);
-  addEventListener('pointercancel', cancel, o); addEventListener('blur', cancel, o);
+  addEventListener('pointercancel', cancel, o);
   addEventListener('keydown', (k) => { if (load && k.key === 'Escape') { k.preventDefault(); k.stopImmediatePropagation(); cancel(); } }, { ...o, capture: true });
 });
 

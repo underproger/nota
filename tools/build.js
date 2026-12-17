@@ -16,7 +16,7 @@ const root = path.join(__dirname, '..'), stage = path.join(root, 'dist', 'stage'
     config: {
       appId: 'app.nota.player', productName: pkg.productName, electronVersion: electron, npmRebuild: false, nodeGypRebuild: false,
       directories: { output: out, buildResources: path.join(root, 'assets') },
-      files: ['**/*', '!**/node_modules/koffi/{vendor,doc}/**', '!**/node_modules/koffi/src/koffi/src/**', '!**/node_modules/koffi/lib/native/**', '!**/*.{map,md,ts}'],
+      files: ['**/*', '!**/node_modules/koffi/{vendor,doc}/**', '!**/node_modules/koffi/src/**/*.{cc,hh,c,h,S,asm,txt}', '!**/node_modules/@koromix/**/*.lib', '!**/node_modules/koffi/lib/native/**', '!**/*.{map,md,ts}'],
       asar: true, asarUnpack: ['**/*.node'], electronLanguages: ['ru', 'uk', 'en-US'],
       win: { icon: path.join(root, 'assets', 'icon.ico') },
       // Ставится только для текущего пользователя, поэтому не спрашивает пароль администратора. Вход и настройки при удалении остаются
@@ -31,4 +31,4 @@ const root = path.join(__dirname, '..'), stage = path.join(root, 'dist', 'stage'
   }
   fs.rmSync(stage, { recursive: true, force: true });
   console.log('Готово:', files.join('\n'));
-})().catch((e) => { console.error(e); process.exit(1); });
+})().catch((e) => { console.error(e); if (process.env.GITHUB_ACTIONS) console.log('::error::' + String(e.stack || e).slice(0, 1500).replace(/\r?\n/g, '%0A')); process.exit(1); });
