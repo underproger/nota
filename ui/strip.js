@@ -30,10 +30,17 @@
   setInterval(line, 500);
 
   // Щелчок открывает большое окно, а если потянуть — плеер сдвигается вдоль панели
-  const open = $('#open'); let from = null, moved = false;
-  open.addEventListener('pointerdown', (e) => { if (e.button) return; from = e.screenX; moved = false; open.setPointerCapture(e.pointerId); });
+  const open = $('#open'); let from = null, moved = false, saw = false;
+  const take = (e) => { from = e.screenX; moved = false; try { open.setPointerCapture(e.pointerId); } catch { /* нажатия страница не видела */ } };
+  // Окну, которое не забирает фокус, Windows не передаёт само нажатие, приходит только отпускание. Тогда щелчок собираем сами
+  addEventListener('pointerdown', () => { saw = true; }, true);
+  addEventListener('pointerup', (e) => {
+    const whole = saw; saw = false; if (whole || e.button) return;
+    const b = e.target.closest('button'); if (b) b.click(); else if (from === null && open.contains(e.target)) ask('window').catch(() => {});
+  }, true);
+  open.addEventListener('pointerdown', (e) => { if (!e.button) take(e); });
   open.addEventListener('pointermove', (e) => {
-    if (from === null) return;
+    if (from === null) { if (!(e.buttons & 1)) return; take(e); }
     if (!moved && Math.abs(e.screenX - from) < 5) return;
     if (!moved) { moved = true; ask('stripMove', 'start'); }
     ask('stripMove', 'go');

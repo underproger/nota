@@ -94,6 +94,8 @@ module.exports = async (n) => {
       bar = { ...bar, y: 898 }; await wait(400); ok(!strip.win.isVisible(), 'прячется вместе с панелью'); bar = { ...bar, y: 852 }; await wait(400); seen = at;
       widgets = 1; strip.checked = 0; await wait(400); ok(b().x === 176, 'уступает место кнопке виджетов', b().x);
       await js(`document.querySelector('#next').click()`, strip.win); ok(await until(() => v().track.title !== 'Учи меня молчать'), 'кнопки на панели работают');
+      { const tap = (sel, down) => js(`{const el=document.querySelector('${sel}'),o={bubbles:true,button:0,pointerId:1};${down ? "el.dispatchEvent(new PointerEvent('pointerdown',o));" : ''}el.dispatchEvent(new PointerEvent('pointerup',o));${down ? 'el.click();' : ''}0}`, strip.win);
+        const t0 = v().playing; await tap('#play', false); ok(await until(() => v().playing === !t0), 'щелчок без нажатия (так его отдаёт Windows) срабатывает'); await wait(500); await tap('#play', true); ok(await until(() => v().playing === t0), 'обычный щелчок срабатывает один раз'); await wait(600); ok(v().playing === t0, 'и не задваивается'); }
       await n.act('stripMove', 'start'); strip.drag.from -= 300; await n.act('stripMove', 'go'); await n.act('stripMove', 'end'); await wait(400); ok(b().x === 476, 'сдвигается мышью и остаётся на месте', b().x);
       await n.act('set', 'strip', false); await wait(200); ok(!strip.win, 'выключается в настройках'); await n.act('set', 'strip', true); await wait(900); ok(strip.win?.isVisible() && b().x === 176, 'включается снова на своё место');
       n.main.hide(); await n.act('window'); await wait(300); ok(n.main.isVisible(), 'щелчок открывает большое окно');
